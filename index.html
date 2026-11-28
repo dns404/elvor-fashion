@@ -3234,14 +3234,16 @@
     }
 
     /* ---------- links on images (Bonpoint-style) ----------
-       Hero category links sit in a solid white strip with thin grey dividers;
+       Hero category links sit directly on the photo: white text, white dividers;
        image tiles carry a white label. Black regular text, underline on hover. */
     .slide-copy .ctas {
       display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px 0;
-      background: #fff;
+      /* hero only: links sit directly on the photo, no box or outline */
+      background: transparent;
+      border: 0;
       padding: 16px 12px 14px
     }
 
@@ -3251,13 +3253,18 @@
       padding: 0 20px;
       border: 0;
       background: none;
-      color: #000;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
       font-family: var(--wide);
       font-weight: 500;
       font-size: 11px;
       line-height: 16px;
       letter-spacing: .075rem;
-      text-transform: uppercase
+      text-transform: uppercase;
+      /* always underlined, like the earlier hero links */
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px
     }
 
     .slide-copy .ctas .btn+.btn::before {
@@ -3268,15 +3275,13 @@
       width: 1px;
       height: 10px;
       margin-top: -5px;
-      background: #757575
+      background: rgba(255, 255, 255, .7)
     }
 
     .slide-copy .ctas .btn:hover {
-      color: #000;
+      color: #fff;
       background: none;
-      opacity: 1;
-      text-decoration: underline;
-      text-underline-offset: 4px
+      opacity: .75
     }
 
     /* hero title and the Universes heading: regular body font, as typed (not caps) */
