@@ -3489,6 +3489,20 @@
       font-family: var(--link-font) !important
     }
 
+    /* hero title "Elvor Special Edition" is always Outfit */
+    .slide-copy :is(h1, h2),
+    .slide-copy :is(h1, h2) * {
+      font-family: var(--sans) !important
+    }
+
+    /* header menu (top nav + its dropdown panels) and footer links use Outfit too */
+    header :is(a, button, .btn, [type="submit"]),
+    header :is(a, button, .btn) *:not(.logo-word),
+    footer :is(a, button, .btn, [type="submit"]),
+    footer :is(a, button, .btn) *:not(.logo-word) {
+      font-family: var(--sans) !important
+    }
+
   </style>
 </head>
 
