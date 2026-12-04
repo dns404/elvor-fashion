@@ -3237,14 +3237,19 @@
     /* ---------- links on images (Bonpoint-style) ----------
        Hero category links sit directly on the photo: white text, white dividers;
        image tiles carry a white label. Black regular text, underline on hover. */
+    /* hero links sit at the very bottom of the photo */
+    .slide-copy {
+      bottom: 35px
+    }
+
     .slide-copy .ctas {
       display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px 0;
-      /* hero only: links sit directly on the photo, no box or outline */
-      background: transparent;
-      border: 0;
+      /* hero only: links sit in a white box on the photo */
+      background: #fff;
+      border: 1px solid #fff;
       padding: 16px 12px 14px
     }
 
@@ -3254,18 +3259,15 @@
       padding: 0 20px;
       border: 0;
       background: none;
-      color: #fff;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+      color: #000;
+      text-shadow: none;
       font-family: var(--wide);
       font-weight: 500;
       font-size: 11px;
       line-height: 16px;
       letter-spacing: .075rem;
       text-transform: uppercase;
-      /* always underlined, like the earlier hero links */
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 6px
+      text-decoration: none
     }
 
     .slide-copy .ctas .btn+.btn::before {
@@ -3276,11 +3278,11 @@
       width: 1px;
       height: 10px;
       margin-top: -5px;
-      background: rgba(255, 255, 255, .7)
+      background: rgba(0, 0, 0, .5)
     }
 
     .slide-copy .ctas .btn:hover {
-      color: #fff;
+      color: #000;
       background: none;
       opacity: .75
     }
@@ -3372,6 +3374,10 @@
     }
 
     @media (max-width:720px) {
+      .slide-copy {
+        bottom: 35px
+      }
+
       .slide-copy .ctas {
         padding: 12px 6px 10px
       }
